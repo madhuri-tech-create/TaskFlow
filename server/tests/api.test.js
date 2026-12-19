@@ -106,3 +106,26 @@ test('unknown route returns a JSON 404', async () => {
   assert.equal(status, 404);
   assert.equal(body.success, false);
 });
+
+test('DELETE /tasks/completed deletes all completed tasks', async () => {
+  // Create exactly 3 completed tasks that this test owns
+  const a = await call('POST', '/tasks', { title: 'Delete me 1', status: 'completed' });
+  const b = await call('POST', '/tasks', { title: 'Delete me 2', status: 'completed' });
+  const c = await call('POST', '/tasks', { title: 'Delete me 3', status: 'completed' });
+  created.push(a.body.data._id, b.body.data._id, c.body.data._id);
+
+  // Create one open task that must NOT be deleted
+  const keep = await call('POST', '/tasks', { title: 'Keep me', status: 'todo' });
+  created.push(keep.body.data._id);
+
+  const del = await call('DELETE', '/tasks/completed');
+  assert.equal(del.status, 200);
+  assert.equal(del.body.success, true);
+  // deletedCount is at least 3 (may be more if other tests left completed tasks),
+  // but we verify the response format and that no completed tasks remain.
+  assert.ok(del.body.deletedCount >= 3, `Expected deletedCount >= 3, got ${del.body.deletedCount}`);
+
+  // Verify no completed tasks remain in the system
+  const all = await call('GET', '/tasks');
+  assert.ok(all.body.data.every((t) => t.status !== 'completed'));
+});
