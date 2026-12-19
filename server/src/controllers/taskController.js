@@ -133,3 +133,13 @@ exports.deleteTask = asyncHandler(async (req, res) => {
   if (!task) throw new AppError('Task not found', 404);
   res.json({ success: true, message: 'Task deleted', data: { _id: task._id } });
 });
+
+// DELETE /api/tasks/completed  (deletes all tasks with status "completed")
+exports.deleteCompletedTasks = asyncHandler(async (req, res) => {
+  const result = await Task.deleteMany({ status: 'completed' });
+  res.json({
+    success: true,
+    message: `Deleted ${result.deletedCount} completed task(s)`,
+    deletedCount: result.deletedCount,
+  });
+});
