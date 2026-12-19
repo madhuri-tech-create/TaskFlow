@@ -2,23 +2,26 @@
 
 **Plan it. Track it. Finish it.**
 
-TaskFlow is a full-stack task management application developed using the MERN stack. It provides a simple way to organize daily tasks, manage priorities, track deadlines and monitor overall progress through a dashboard.
+TaskFlow is a full-stack task management application developed using the MERN stack. It helps users organize daily tasks, manage priorities, track deadlines and monitor progress through a simple dashboard.
 
-The application was developed as part of the Frigga Cloud Labs Software Developer Intern technical assessment.
+This project was developed as part of the **Frigga Cloud Labs Software Developer Intern Technical Assessment**.
+
+---
 
 ## 1. Key Features
 
-- **Dashboard:** Displays task progress, completion status and priority information.
+- **Dashboard:** Displays overall task progress, completed tasks, pending tasks and priority statistics.
 - **Task Management:** Create, view, update and delete tasks.
 - **Task Completion:** Mark tasks as completed and reopen them when required.
 - **Status Management:** Organize tasks into To Do, In Progress and Completed.
 - **Priority Management:** Assign Low, Medium or High priority.
-- **Search:** Find tasks using their title.
-- **Filtering:** Filter tasks according to their status and priority.
+- **Search:** Search tasks using their title.
+- **Filtering:** Filter tasks according to status and priority.
 - **Sorting:** Organize tasks using available sorting options.
+- **Due Dates:** Assign deadlines to tasks.
 - **Validation:** Validate task information before saving.
-- **Error Handling:** Display appropriate messages for invalid requests and application errors.
-- **Responsive Interface:** Simple light-theme interface with task forms, confirmation dialogs and notifications.
+- **Error Handling:** Handle invalid requests and application errors.
+- **Responsive Interface:** Simple and clean light-theme interface.
 
 ## 2. Technologies Used
 
@@ -28,32 +31,31 @@ The application was developed as part of the Frigga Cloud Labs Software Develope
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
 | API | REST API |
-| Testing | Node.js built-in test runner |
+| Testing | Node.js Built-in Test Runner |
 | Development Tools | VS Code, Git, GitHub, Code0 |
 
 ## 3. System Architecture
 
-The application follows a three-layer architecture.
+TaskFlow follows a three-layer architecture.
 
 ```text
-              React Frontend
-                (Port 5173)
-                    |
-                    | REST API Requests
-                    |
-              Express Backend
-                (Port 5000)
-                    |
-                    | Mongoose
-                    |
-                MongoDB
+       React Frontend
+         (Port 5173)
+              |
+       REST API Requests
+              |
+       Express Backend
+         (Port 5000)
+              |
+           Mongoose
+              |
+           MongoDB
 ```
 
 ### Project Folder Structure
 
 ```text
 taskflow/
-│
 ├── client/
 │   ├── src/
 │   │   ├── components/
@@ -64,7 +66,6 @@ taskflow/
 │   │   └── styles.css
 │   ├── package.json
 │   └── vite.config.js
-│
 ├── server/
 │   ├── src/
 │   │   ├── config/
@@ -78,26 +79,24 @@ taskflow/
 │   ├── tests/
 │   │   └── api.test.js
 │   └── package.json
-│
 ├── docs/
 │   └── screenshots/
-│
 ├── CODE0_DEVELOPMENT_LOG.md
 ├── INTERVIEW_NOTES.md
 ├── package.json
 └── README.md
 ```
 
-## 4. Application Setup
+## 4. Application Setup and Installation
 
 ### Prerequisites
 
 Install the following:
-
 - Node.js (LTS version)
 - npm
 - MongoDB Community Server or MongoDB Atlas
 - Visual Studio Code
+- Git
 
 ### Step 1: Clone the Repository
 
@@ -122,7 +121,7 @@ copy server\.env.example server\.env
 
 Configure the MongoDB connection string in `server/.env`.
 
-Example for local MongoDB:
+Example:
 
 ```env
 PORT=5000
@@ -132,17 +131,17 @@ CLIENT_URL=http://localhost:5173
 
 For MongoDB Atlas, use your own connection string.
 
-**Security:** Do not upload `.env` files, database passwords or other credentials to GitHub.
+**Security:** Never upload `.env` files, database passwords or credentials to GitHub.
 
-### Step 4: Start the Application
+### Step 4: Run the Application
 
-Run both frontend and backend:
+Start the frontend and backend:
 
 ```powershell
 npm run dev
 ```
 
-Open the application:
+Open the application in your browser:
 
 - Frontend: http://localhost:5173
 - Backend health check: http://localhost:5000/api/health
@@ -160,107 +159,92 @@ The backend health endpoint should report a successful database connection.
 | POST | `/api/tasks` | Create a new task |
 | PUT | `/api/tasks/:id` | Update a task |
 | PATCH | `/api/tasks/:id/complete` | Update completion status |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| DELETE | `/api/tasks/:id` | Delete a specific task |
+| DELETE | `/api/tasks/completed` | Delete all completed tasks |
 
 ## 6. Testing and Verification
 
-The backend includes API integration tests using Node.js's built-in test runner.
+The backend includes API integration tests using the Node.js built-in test runner.
 
-Run the tests:
+### Run Tests
+
+Make sure the backend and database are running, then open another terminal:
 
 ```powershell
 cd server
 npm test
 ```
 
-### Initial Testing Results
+### Recorded Testing Result
 
-The existing backend test suite was executed with the backend and database running.
+**9 backend tests passed with 0 failures.**
 
-**Recorded baseline result: 8 tests passed.**
+The tests covered:
 
-The tested areas included:
-
-- Backend health and database connection.
-- Task creation and default values.
-- Input validation.
-- Invalid and unknown task IDs.
-- Task CRUD and completion workflow.
-- Task search, filtering and sorting.
-- Dashboard statistics.
-- Unknown API route handling.
+1. Backend health check and database connection.
+2. Task creation and default values.
+3. Input validation.
+4. Invalid and unknown task IDs.
+5. Complete CRUD and task completion workflow.
+6. Task search, filtering and sorting.
+7. Dashboard statistics.
+8. Unknown API route handling.
+9. Deletion of all completed tasks.
 
 ### Manual Frontend Verification
 
-The following operations were manually checked during development:
+The following operations were manually verified:
 
-- Creating a task.
+- Creating a new task.
 - Editing task information.
+- Changing task priority.
 - Marking a task as completed.
 - Deleting a task.
 - Searching for a task.
 - Filtering tasks by priority.
 
-Additional testing will be recorded after completion.
+MongoDB connection logging and graceful shutdown were also tested independently.
 
-## 7. Screenshots and Demo
+## 7. Screenshots and Demo Video
 
-Application screenshots and a demonstration video will be maintained in the repository.
+### Application Screenshots
 
-### Screenshots
+Screenshots of the actual TaskFlow application are available in:
 
-The following screenshots are planned:
+`docs/screenshots/`
 
-1. TaskFlow dashboard.
-2. Create task form.
-3. Task list with priority and status.
-4. Search and filter functionality.
-5. Task completion and progress dashboard.
-
-**Screenshot folder:** `docs/screenshots/`
+They include the dashboard, task creation, search and filtering, task editing and task completion.
 
 ### Demo Video
 
-A short demonstration video will show:
+**[Watch TaskFlow Demo Video](https://drive.google.com/file/d/1YHyUD6fO4hBZXJFH0x3uE-wCR1FS_xOz/view?usp=drive_link)**
 
-- Opening the application.
-- Creating and editing a task.
-- Changing task priority and status.
-- Searching and filtering tasks.
-- Completing and deleting tasks.
-- Viewing dashboard progress.
-
-**Demo video link:** To be added after recording and uploading.
+The video demonstrates the dashboard and task management workflow, including creating, editing, searching, filtering, completing and deleting tasks.
 
 ## 8. AI-Assisted Development – Code0
 
-Code0 VS Code Extension is the required AI development tool for the assessment.
+Code0 VS Code Extension was used as an AI development tool during the technical assessment.
 
-The initial TaskFlow application scaffold was generated with assistance from Claude AI. The existing application was then reviewed and tested during setup.
+The initial TaskFlow application scaffold was generated with assistance from Claude AI.
 
-Code0 is being used for additional development activities on top of the initial application.
+Code0 was used for additional development activities, including:
 
-Planned activities include:
+- Understanding the existing application structure.
+- API development and improvements.
+- MongoDB connection lifecycle logging.
+- Backend testing and verification.
 
-1. API development and endpoint improvements.
-2. MongoDB connection handling.
-3. Debugging and error resolution.
-4. Backend code refactoring.
-5. API test coverage improvements.
+The actual Code0 prompts, contributions, independent verification steps and outcomes are documented in `CODE0_DEVELOPMENT_LOG.md`.
 
-The actual prompts, Code0 contributions, independent verification steps and outcomes are documented in:
-
-`CODE0_DEVELOPMENT_LOG.md`
-
-Only activities actually performed and independently verified will be reported as completed.
+Only activities actually performed and independently verified are reported as completed.
 
 ## 9. Known Limitations
 
-- The current application does not include user authentication.
+- The application does not currently include user authentication.
 - All users share the same task collection.
 - Integration tests require a running backend and database.
 - Automated frontend tests are not currently included.
-- The frontend does not currently provide a dedicated pagination interface.
+- A dedicated pagination interface is not currently included.
 
 ## 10. Future Enhancements
 
@@ -271,13 +255,20 @@ Only activities actually performed and independently verified will be reported a
 - Improved reporting and analytics.
 - Automated frontend testing.
 
-## 11. Developer
+## 11. Developer and Repository
 
-**Project:** TaskFlow – Task Management System  
-**Development Type:** Full Stack Web Application  
-**Technology:** MERN Stack  
-**Repository:** https://github.com/madhuri-tech-create/TaskFlow
+**Project:** TaskFlow – Task Management System
+
+**Development Type:** Full Stack Web Application
+
+**Technology:** MERN Stack
+
+**GitHub Repository:**  
+https://github.com/madhuri-tech-create/TaskFlow
+
+**Demo Video:**  
+https://drive.google.com/file/d/1YHyUD6fO4hBZXJFH0x3uE-wCR1FS_xOz/view?usp=drive_link
 
 ---
 
-*Developed as part of the Frigga Cloud Labs Software Developer Intern technical assessment.*
+Developed as part of the **Frigga Cloud Labs Software Developer Intern Technical Assessment**.
