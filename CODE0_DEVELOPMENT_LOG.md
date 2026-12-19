@@ -31,9 +31,9 @@ Status: 1 activity completed and independently verified; 4 activities pending.
 
 - **Prompt to give Code0:**
   > "Review server/src/config/db.js and server/src/models/Task.js. Explain how the connection and schema work. Then improve the connection handling: log connection events (connected, disconnected, error) and close the connection gracefully on SIGINT. Do not change the schema."
-- **How Code0 helped:** PENDING
-- **What I independently verified:** PENDING – suggested checks: start the server and see the log; open `/api/health`; create/update/delete a task and see the document in MongoDB Compass (`taskflow` database, `tasks` collection); stop MongoDB and observe the behaviour; press Ctrl+C and confirm clean shutdown.
-- **Final outcome:** PENDING
+- **How Code0 helped:**Code0 inspected the existing MongoDB connection setup and implemented connection lifecycle event logging in server/src/config/db.js. It added logs for connection, disconnection and connection errors.
+- **What I independently verified:** I independently added graceful shutdown handling in server/src/server.js for SIGINT and SIGTERM. I tested the shutdown process and confirmed that the HTTP server and MongoDB connection closed successfully. I also ran npm test with the backend running. All 9 tests passed with 0 failures.
+- **Final outcome:** MongoDB connection lifecycle logging and graceful shutdown handling were added. The backend started successfully, shut down gracefully, and all 9 API tests passed.
 
 ## Activity 3 – Debugging
 
