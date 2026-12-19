@@ -23,7 +23,6 @@ Tool: **Code0 VS Code Extension** (<https://marketplace.visualstudio.com/items?i
 - **How Code0 helped:**Code0 inspected the existing Express routes and controller structure and implemented the DELETE /api/tasks/completed endpoint. It added the route before /:id, created the deleteCompletedTasks controller function, and added an integration test in server/tests/api.test.js.
 - **What I independently verified:** I independently ran npm test from the server directory after merging the Code0 changes into my feature branch. All 9 tests passed with 0 failures. I also inspected taskRoutes.js and confirmed that the /completed route is declared before /:id.
 - **Final outcome:** Successfully implemented the DELETE /api/tasks/completed API. The endpoint deletes completed tasks and returns the deleted count. The integration test passed as part of the 9/9 backend tests.
-Status: 1 activity completed and independently verified; 4 activities pending.
 
 ## Activity 2 – Database integration (MongoDB + Mongoose)
 
