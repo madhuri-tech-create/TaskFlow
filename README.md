@@ -1,170 +1,283 @@
-# TaskFlow – Task Management System
+# TaskFlow – MERN Stack Task Management System
 
-TaskFlow is a full-stack MERN application for planning and tracking personal or team tasks. It solves a simple, practical problem: tasks scattered across notes and chats. TaskFlow keeps them in one place with priorities, due dates, statuses and a live progress dashboard.
+**Plan it. Track it. Finish it.**
 
-> Built for the Frigga Cloud Software Developer Intern technical assessment.
+TaskFlow is a full-stack task management application developed using the MERN stack. It provides a simple way to organize daily tasks, manage priorities, track deadlines and monitor overall progress through a dashboard.
 
-## Features
+The application was developed as part of the Frigga Cloud Labs Software Developer Intern technical assessment.
 
-- **Dashboard** – progress bar, completion rate, overdue tasks, open high-priority tasks and priority breakdown. Every number is calculated by MongoDB (aggregation), nothing is hard-coded.
-- **Create / view / update / delete** tasks (full CRUD).
-- **Mark as completed** with one click (checkbox) and reopen again; `completedAt` is stored automatically.
-- **Status management**: To do, In progress, Completed (change inline from the task card).
-- **Priority management**: Low, Medium, High.
-- **Search** by title or description (debounced), **filter** by status and priority, **sort** by date created, due date, priority or title.
-- **Validation** on both client (instant feedback) and server (Mongoose schema), with field-level error messages.
-- **Error handling**: consistent JSON errors, invalid IDs, unknown routes, bad JSON, server-down message in the UI.
-- Responsive light-theme UI, keyboard accessible dialogs, toast notifications, delete confirmation.
+## 1. Key Features
 
-## Technologies
+- **Dashboard:** Displays task progress, completion status and priority information.
+- **Task Management:** Create, view, update and delete tasks.
+- **Task Completion:** Mark tasks as completed and reopen them when required.
+- **Status Management:** Organize tasks into To Do, In Progress and Completed.
+- **Priority Management:** Assign Low, Medium or High priority.
+- **Search:** Find tasks using their title.
+- **Filtering:** Filter tasks according to their status and priority.
+- **Sorting:** Organize tasks using available sorting options.
+- **Validation:** Validate task information before saving.
+- **Error Handling:** Display appropriate messages for invalid requests and application errors.
+- **Responsive Interface:** Simple light-theme interface with task forms, confirmation dialogs and notifications.
 
-| Layer | Tech |
+## 2. Technologies Used
+
+| Layer | Technologies |
 |---|---|
-| Database | MongoDB (local Community Server or Atlas) |
-| Backend | Node.js 18+, Express 4, Mongoose 8, cors, morgan, dotenv |
-| Frontend | React 18, Vite 5, plain CSS (no UI framework) |
-| Testing | Node's built-in test runner (`node --test`) calling the live API |
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| API | REST API |
+| Testing | Node.js built-in test runner |
+| Development Tools | VS Code, Git, GitHub, Code0 |
 
-## Architecture
+## 3. System Architecture
 
-```
-React (Vite, :5173)  --/api proxy-->  Express (:5000)  --Mongoose-->  MongoDB
+The application follows a three-layer architecture.
+
+```text
+              React Frontend
+                (Port 5173)
+                    |
+                    | REST API Requests
+                    |
+              Express Backend
+                (Port 5000)
+                    |
+                    | Mongoose
+                    |
+                MongoDB
 ```
 
-```
+### Project Folder Structure
+
+```text
 taskflow/
-├── package.json              root scripts (run both apps together)
-├── README.md
-├── CODE0_DEVELOPMENT_LOG.md  Code0 activities (to be completed by the author)
-├── INTERVIEW_NOTES.md        how the code works, for explaining it
-├── server/
-│   ├── .env.example
-│   ├── package.json
+│
+├── client/
 │   ├── src/
-│   │   ├── server.js         loads env, connects DB, starts listening
-│   │   ├── app.js            Express app: middleware, routes, error handlers
-│   │   ├── config/db.js      MongoDB connection
-│   │   ├── models/Task.js    Mongoose schema + validation
-│   │   ├── controllers/taskController.js   request handling / business logic
-│   │   ├── routes/taskRoutes.js            URL -> controller mapping
-│   │   ├── middleware/       errorHandler.js, validateObjectId.js
-│   │   └── utils/            AppError.js, asyncHandler.js
-│   └── tests/api.test.js     API + database integration tests
-└── client/
-    ├── package.json, vite.config.js, index.html
-    └── src/
-        ├── main.jsx, App.jsx, styles.css
-        ├── api/client.js     fetch wrapper
-        ├── components/       StatsPanel, FilterBar, TaskCard, TaskForm, ConfirmDialog, Toast
-        └── utils/format.js   labels, date helpers
+│   │   ├── components/
+│   │   ├── api/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── tests/
+│   │   └── api.test.js
+│   └── package.json
+│
+├── docs/
+│   └── screenshots/
+│
+├── CODE0_DEVELOPMENT_LOG.md
+├── INTERVIEW_NOTES.md
+├── package.json
+└── README.md
 ```
 
-### REST API
+## 4. Application Setup
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Server + database connection status |
-| GET | `/api/tasks` | List tasks. Query: `search`, `status`, `priority`, `sort` (createdAt, dueDate, priority, title), `order` (asc/desc), `page`, `limit` |
-| GET | `/api/tasks/stats` | Dashboard statistics (MongoDB aggregation) |
-| GET | `/api/tasks/:id` | Get one task |
-| POST | `/api/tasks` | Create a task |
-| PUT | `/api/tasks/:id` | Update a task |
-| PATCH | `/api/tasks/:id/complete` | Mark completed (`{"completed": false}` reopens it) |
-| DELETE | `/api/tasks/:id` | Delete a task |
+### Prerequisites
 
-Task fields: `title` (3–100 chars, required), `description` (max 500), `status` (`todo` / `in-progress` / `completed`), `priority` (`low` / `medium` / `high`), `dueDate` (optional).
+Install the following:
 
-## Setup on Windows
+- Node.js (LTS version)
+- npm
+- MongoDB Community Server or MongoDB Atlas
+- Visual Studio Code
 
-### 1. Install the prerequisites (one time)
+### Step 1: Clone the Repository
 
-1. **Node.js LTS** (v20 or newer) from <https://nodejs.org>. Check in PowerShell: `node -v` and `npm -v`.
-2. **MongoDB** – choose ONE:
-   - **Local**: install *MongoDB Community Server* from <https://www.mongodb.com/try/download/community>. Keep "Install MongoDB as a Service" ticked so it runs automatically on `mongodb://127.0.0.1:27017`.
-   - **Cloud (Atlas, free)**: create a free M0 cluster at <https://www.mongodb.com/atlas>, add a database user, allow your IP under *Network Access*, and copy the connection string.
+```powershell
+git clone https://github.com/madhuri-tech-create/TaskFlow.git
+cd TaskFlow
+```
 
-### 2. Install dependencies
-
-Open PowerShell in the project folder:
+### Step 2: Install Dependencies
 
 ```powershell
 npm run install:all
 ```
 
-(This installs the root, `server` and `client` packages.)
+### Step 3: Configure Environment Variables
 
-### 3. Configure the environment
+Create the environment file:
 
 ```powershell
 copy server\.env.example server\.env
 ```
 
-Open `server\.env`. For local MongoDB the default works as-is. For Atlas, replace `MONGODB_URI` with your connection string (include the database name, e.g. `.../taskflow?...`). Never commit `.env`.
+Configure the MongoDB connection string in `server/.env`.
 
-### 4. Run the application
+Example for local MongoDB:
 
-Easiest (one terminal, runs both):
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/taskflow
+CLIENT_URL=http://localhost:5173
+```
+
+For MongoDB Atlas, use your own connection string.
+
+**Security:** Do not upload `.env` files, database passwords or other credentials to GitHub.
+
+### Step 4: Start the Application
+
+Run both frontend and backend:
 
 ```powershell
 npm run dev
 ```
 
-Or use two terminals:
+Open the application:
 
-```powershell
-# Terminal 1 - API on http://localhost:5000
-cd server
-npm run dev
+- Frontend: http://localhost:5173
+- Backend health check: http://localhost:5000/api/health
 
-# Terminal 2 - React app on http://localhost:5173
-cd client
-npm run dev
-```
+The backend health endpoint should report a successful database connection.
 
-Open **http://localhost:5173**. Check the API at http://localhost:5000/api/health – it should show `"database":"connected"`.
+## 5. REST API Endpoints
 
-### 5. Production build (optional)
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check server and database status |
+| GET | `/api/tasks` | Retrieve tasks |
+| GET | `/api/tasks/stats` | Retrieve dashboard statistics |
+| GET | `/api/tasks/:id` | Retrieve a specific task |
+| POST | `/api/tasks` | Create a new task |
+| PUT | `/api/tasks/:id` | Update a task |
+| PATCH | `/api/tasks/:id/complete` | Update completion status |
+| DELETE | `/api/tasks/:id` | Delete a task |
 
-```powershell
-npm run build
-```
+## 6. Testing and Verification
 
-## Testing
+The backend includes API integration tests using Node.js's built-in test runner.
 
-With the server running (and MongoDB connected), open a second terminal:
+Run the tests:
 
 ```powershell
 cd server
 npm test
 ```
 
-The tests call the live API and therefore the real database. They cover health/DB status, create with defaults, validation errors (400), invalid/unknown IDs (400/404), full create → read → update → complete → reopen → delete flow, search/filter/sort, dashboard statistics consistency and the JSON 404 for unknown routes. Test data is deleted afterwards.
+### Initial Testing Results
 
-**Manual checklist (frontend):** create a task with an empty/short title (inline error), create a valid task, edit it, change its status, tick the checkbox, search, filter, sort, delete with confirmation, resize the window to mobile width, stop the backend and refresh (friendly error with *Try again*).
+The existing backend test suite was executed with the backend and database running.
 
-> Test results: _add your own results here after running the commands above (e.g. "8 passed, 0 failed")._
+**Recorded baseline result: 8 tests passed.**
 
-## Screenshots
+The tested areas included:
 
-_Add screenshots to `docs/screenshots/` and link them here: dashboard, new-task dialog, validation error, mobile view._
+- Backend health and database connection.
+- Task creation and default values.
+- Input validation.
+- Invalid and unknown task IDs.
+- Task CRUD and completion workflow.
+- Task search, filtering and sorting.
+- Dashboard statistics.
+- Unknown API route handling.
 
-## AI development experience – Code0
+### Manual Frontend Verification
 
-See [`CODE0_DEVELOPMENT_LOG.md`](CODE0_DEVELOPMENT_LOG.md) for the Code0 activities (prompt, how Code0 helped, what I verified independently, outcome).
+The following operations were manually checked during development:
 
-_Summary of 3–5 tasks where Code0 was used: **to be completed by the author after performing the activities.**_
+- Creating a task.
+- Editing task information.
+- Marking a task as completed.
+- Deleting a task.
+- Searching for a task.
+- Filtering tasks by priority.
 
-**Disclosure:** the initial project scaffold was generated with an AI assistant (Claude). I reviewed it, ran it, and use Code0 for the activities listed in the log.
+Additional testing will be recorded after completion.
 
-## Known limitations
+## 7. Screenshots and Demo
 
-- No user accounts or authentication: all visitors share one task list.
-- Dashboard "overdue" uses UTC dates, so around midnight in other time zones it can differ by a day.
-- Search uses a case-insensitive pattern match (fine for small data, not a full-text index).
-- The list loads at most 100 tasks per request (API supports pagination; UI has no pager yet).
-- Integration tests need a running server and database; there are no automated frontend tests.
-- Sorting by due date places tasks without a due date first when ascending.
+Application screenshots and a demonstration video will be maintained in the repository.
 
-## License
+### Screenshots
 
-MIT (add a LICENSE file if you want to publish under it).
+The following screenshots are planned:
+
+1. TaskFlow dashboard.
+2. Create task form.
+3. Task list with priority and status.
+4. Search and filter functionality.
+5. Task completion and progress dashboard.
+
+**Screenshot folder:** `docs/screenshots/`
+
+### Demo Video
+
+A short demonstration video will show:
+
+- Opening the application.
+- Creating and editing a task.
+- Changing task priority and status.
+- Searching and filtering tasks.
+- Completing and deleting tasks.
+- Viewing dashboard progress.
+
+**Demo video link:** To be added after recording and uploading.
+
+## 8. AI-Assisted Development – Code0
+
+Code0 VS Code Extension is the required AI development tool for the assessment.
+
+The initial TaskFlow application scaffold was generated with assistance from Claude AI. The existing application was then reviewed and tested during setup.
+
+Code0 is being used for additional development activities on top of the initial application.
+
+Planned activities include:
+
+1. API development and endpoint improvements.
+2. MongoDB connection handling.
+3. Debugging and error resolution.
+4. Backend code refactoring.
+5. API test coverage improvements.
+
+The actual prompts, Code0 contributions, independent verification steps and outcomes are documented in:
+
+`CODE0_DEVELOPMENT_LOG.md`
+
+Only activities actually performed and independently verified will be reported as completed.
+
+## 9. Known Limitations
+
+- The current application does not include user authentication.
+- All users share the same task collection.
+- Integration tests require a running backend and database.
+- Automated frontend tests are not currently included.
+- The frontend does not currently provide a dedicated pagination interface.
+
+## 10. Future Enhancements
+
+- User registration and login.
+- Personal task lists for different users.
+- Task reminders and notifications.
+- Calendar-based task management.
+- Improved reporting and analytics.
+- Automated frontend testing.
+
+## 11. Developer
+
+**Project:** TaskFlow – Task Management System  
+**Development Type:** Full Stack Web Application  
+**Technology:** MERN Stack  
+**Repository:** https://github.com/madhuri-tech-create/TaskFlow
+
+---
+
+*Developed as part of the Frigga Cloud Labs Software Developer Intern technical assessment.*
