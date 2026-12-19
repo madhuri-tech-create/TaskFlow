@@ -12,7 +12,7 @@ This project was developed as part of the **Frigga Cloud Labs Software Developer
 
 - **Dashboard:** Displays overall task progress, completed tasks, pending tasks and priority statistics.
 - **Task Management:** Create, view, update and delete tasks.
-- **Task Completion:** Mark tasks as completed.
+- **Task Completion:** Mark tasks as completed and reopen them when required.
 - **Status Management:** Organize tasks into To Do, In Progress and Completed.
 - **Priority Management:** Assign Low, Medium or High priority.
 - **Search:** Search tasks using their title.
@@ -40,23 +40,22 @@ TaskFlow follows a three-layer architecture.
 
 ```text
        React Frontend
-        (Port 5173)
-             |
-             | REST API Requests
-             |
+         (Port 5173)
+              |
+       REST API Requests
+              |
        Express Backend
-        (Port 5000)
-             |
-             | Mongoose
-             |
-          MongoDB
+         (Port 5000)
+              |
+           Mongoose
+              |
+           MongoDB
 ```
 
 ### Project Folder Structure
 
 ```text
 taskflow/
-│
 ├── client/
 │   ├── src/
 │   │   ├── components/
@@ -67,7 +66,6 @@ taskflow/
 │   │   └── styles.css
 │   ├── package.json
 │   └── vite.config.js
-│
 ├── server/
 │   ├── src/
 │   │   ├── config/
@@ -81,10 +79,8 @@ taskflow/
 │   ├── tests/
 │   │   └── api.test.js
 │   └── package.json
-│
 ├── docs/
 │   └── screenshots/
-│
 ├── CODE0_DEVELOPMENT_LOG.md
 ├── INTERVIEW_NOTES.md
 ├── package.json
@@ -95,8 +91,7 @@ taskflow/
 
 ### Prerequisites
 
-Install the following software:
-
+Install the following:
 - Node.js (LTS version)
 - npm
 - MongoDB Community Server or MongoDB Atlas
@@ -105,14 +100,14 @@ Install the following software:
 
 ### Step 1: Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/madhuri-tech-create/TaskFlow.git
 cd TaskFlow
 ```
 
 ### Step 2: Install Dependencies
 
-```bash
+```powershell
 npm run install:all
 ```
 
@@ -142,7 +137,7 @@ For MongoDB Atlas, use your own connection string.
 
 Start the frontend and backend:
 
-```bash
+```powershell
 npm run dev
 ```
 
@@ -164,22 +159,25 @@ The backend health endpoint should report a successful database connection.
 | POST | `/api/tasks` | Create a new task |
 | PUT | `/api/tasks/:id` | Update a task |
 | PATCH | `/api/tasks/:id/complete` | Update completion status |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| DELETE | `/api/tasks/:id` | Delete a specific task |
+| DELETE | `/api/tasks/completed` | Delete all completed tasks |
 
 ## 6. Testing and Verification
 
-The backend includes API integration tests using Node.js built-in test runner.
+The backend includes API integration tests using the Node.js built-in test runner.
 
 ### Run Tests
 
-```bash
+Make sure the backend and database are running, then open another terminal:
+
+```powershell
 cd server
 npm test
 ```
 
-### Recorded Baseline Testing Result
+### Recorded Testing Result
 
-**8 backend tests passed.**
+**9 backend tests passed with 0 failures.**
 
 The tests covered:
 
@@ -191,6 +189,7 @@ The tests covered:
 6. Task search, filtering and sorting.
 7. Dashboard statistics.
 8. Unknown API route handling.
+9. Deletion of all completed tasks.
 
 ### Manual Frontend Verification
 
@@ -204,6 +203,8 @@ The following operations were manually verified:
 - Searching for a task.
 - Filtering tasks by priority.
 
+MongoDB connection logging and graceful shutdown were also tested independently.
+
 ## 7. Screenshots and Demo Video
 
 ### Application Screenshots
@@ -212,38 +213,30 @@ Screenshots of the actual TaskFlow application are available in:
 
 `docs/screenshots/`
 
-The screenshots include:
-
-1. Dashboard.
-2. Create Task form.
-3. Search and Filter.
-4. Edit Task form.
-5. Completed Task dashboard.
+They include the dashboard, task creation, search and filtering, task editing and task completion.
 
 ### Demo Video
 
-Watch the TaskFlow application demonstration:
-
 **[Watch TaskFlow Demo Video](https://drive.google.com/file/d/1YHyUD6fO4hBZXJFH0x3uE-wCR1FS_xOz/view?usp=drive_link)**
 
-The video demonstrates the application's dashboard and task management workflow, including creating, editing, searching, filtering, completing and deleting tasks.
+The video demonstrates the dashboard and task management workflow, including creating, editing, searching, filtering, completing and deleting tasks.
 
 ## 8. AI-Assisted Development – Code0
 
-Code0 VS Code Extension was selected as the AI development tool for the technical assessment.
+Code0 VS Code Extension was used as an AI development tool during the technical assessment.
 
 The initial TaskFlow application scaffold was generated with assistance from Claude AI.
 
-Code0 is intended to support additional development activities such as:
+Code0 was used for additional development activities, including:
 
 - Understanding the existing application structure.
 - API development and improvements.
-- MongoDB database integration and connection handling.
-- Debugging and error resolution.
-- Code refactoring.
-- API testing.
+- MongoDB connection lifecycle logging.
+- Backend testing and verification.
 
-**Important:** Actual Code0 prompts, contributions, independent verification steps and outcomes must be documented in `CODE0_DEVELOPMENT_LOG.md`. Only activities actually performed and verified should be marked as completed.
+The actual Code0 prompts, contributions, independent verification steps and outcomes are documented in `CODE0_DEVELOPMENT_LOG.md`.
+
+Only activities actually performed and independently verified are reported as completed.
 
 ## 9. Known Limitations
 
@@ -270,12 +263,10 @@ Code0 is intended to support additional development activities such as:
 
 **Technology:** MERN Stack
 
-**GitHub Repository:**
-
+**GitHub Repository:**  
 https://github.com/madhuri-tech-create/TaskFlow
 
-**Demo Video:**
-
+**Demo Video:**  
 https://drive.google.com/file/d/1YHyUD6fO4hBZXJFH0x3uE-wCR1FS_xOz/view?usp=drive_link
 
 ---
