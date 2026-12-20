@@ -32,15 +32,27 @@ Tool: **Code0 VS Code Extension** (<https://marketplace.visualstudio.com/items?i
 - **What I independently verified:** I independently added graceful shutdown handling in server/src/server.js for SIGINT and SIGTERM. I tested the shutdown process and confirmed that the HTTP server and MongoDB connection closed successfully. I also ran npm test with the backend running. All 9 tests passed with 0 failures.
 - **Final outcome:** MongoDB connection lifecycle logging and graceful shutdown handling were added. The backend started successfully, shut down gracefully, and all 9 API tests passed.
 
-## Activity 3 – Debugging
+##### Activity 3: Debugging and Route Configuration Correction
 
-- **Scenario (be honest in your write-up about how the bug arose):** if you hit a real error while setting up (for example a MongoDB connection error, wrong `.env`, or a CORS/port problem), use that. Otherwise create a controlled bug yourself on purpose: in `taskRoutes.js` move `router.get('/stats', ...)` *below* the `/:id` routes, and note that you introduced it deliberately to practise debugging.
-- **Prompt to give Code0:**
-  > "The dashboard shows 'Statistics unavailable' and the browser network tab shows GET /api/tasks/stats returning 400 'Invalid task id'. Find the root cause in the server code and fix it. Explain why it happens."
-  > (Adjust the prompt to the real symptom if you use a different error.)
-- **How Code0 helped:** PENDING
-- **What I independently verified:** PENDING – suggested checks: reproduce the error first (browser dev tools / Postman); apply the fix; confirm `/api/tasks/stats` returns 200 and the dashboard loads; run `npm test`.
-- **Final outcome:** PENDING
+**Objective:** Identify and correct issues in the Express task routes using Code0.
+
+**What Code0 helped with:**
+- Reviewed `server/src/routes/taskRoutes.js`.
+- Identified duplicate `/:id` route blocks.
+- Identified that the `/stats` route was missing.
+- Explained why static routes such as `/stats` and `/completed` must be declared before the dynamic `/:id` route.
+- Corrected the route configuration by restoring `/stats`, keeping `/completed` before `/:id`, removing the duplicate route block, and preserving `PATCH /:id/complete`.
+
+**Independent Verification performed:**
+- Inspected the updated `taskRoutes.js` file.
+- Ran `npm test` in the server directory.
+- Verified that all 9 backend tests passed with 0 failures.
+- Opened `http://localhost:5000/api/tasks/stats` in the browser and confirmed that the API returned a successful JSON response containing task statistics.
+
+**Final Outcome:**
+The duplicate route configuration was removed, the missing statistics endpoint was restored, and the routes were arranged correctly. All 9 backend tests passed, and the live statistics API was verified successfully.
+
+**Status:** Completed and independently verified.
 
 ## Activity 4 – Refactoring
 
