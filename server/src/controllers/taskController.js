@@ -9,13 +9,16 @@ const SORT_FIELDS = {
   priority: 'priorityRank',
   title: 'title',
 };
-
 // Only these fields may be set by the client (prevents mass-assignment).
 const EDITABLE = ['title', 'description', 'status', 'priority', 'dueDate'];
 const pick = (body = {}) =>
   EDITABLE.reduce((acc, key) => (body[key] !== undefined ? { ...acc, [key]: body[key] } : acc), {});
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Helper to convert MongoDB aggregation results to a map of field values
+const toMap = (rows, keys) =>
+  keys.reduce((acc, k) => ({ ...acc, [k]: rows.find((r) => r._id === k)?.n || 0 }), {});
 
 // GET /api/tasks?search=&status=&priority=&sort=&order=&page=&limit=
 exports.getTasks = asyncHandler(async (req, res) => {
@@ -75,9 +78,6 @@ exports.getStats = asyncHandler(async (req, res) => {
     },
   ]);
 
-  const toMap = (rows, keys) =>
-    keys.reduce((acc, k) => ({ ...acc, [k]: rows.find((r) => r._id === k)?.n || 0 }), {});
-
   const total = result.total[0]?.n || 0;
   const byStatus = toMap(result.byStatus, STATUSES);
   const byPriority = toMap(result.byPriority, PRIORITIES);
@@ -117,7 +117,7 @@ exports.updateTask = asyncHandler(async (req, res) => {
   res.json({ success: true, data: task });
 });
 
-// PATCH /api/tasks/:id/complete   body (optional): { "completed": true | false }
+// PATCH /api/tasks/:id/complete  body (optional): { "completed": true | false }
 exports.completeTask = asyncHandler(async (req, res) => {
   const task = await Task.findById(req.params.id);
   if (!task) throw new AppError('Task not found', 404);

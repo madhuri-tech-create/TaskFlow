@@ -56,16 +56,18 @@ The duplicate route configuration was removed, the missing statistics endpoint w
 
 ## Activity 4 – Refactoring
 
-- **Prompt to give Code0:**
-  > "In server/src/controllers/taskController.js the `getTasks` function builds the filter, validates query parameters and sorts in one long function. Refactor by moving the query parsing and validation into a separate helper file `server/src/utils/buildTaskQuery.js`, keeping behaviour and API responses identical. Do not change any other file's behaviour."
-- **How Code0 helped:** PENDING
-- **What I independently verified:** PENDING – suggested checks: read the diff line by line; run `npm test` before and after (same results); try search/filter/sort in the UI; try invalid `status`/`sort` values and confirm still 400.
-- **Final outcome:** PENDING
+- **Prompt given to Code0:**
+  > "In server/src/controllers/taskController.js, the toMap helper function is currently declared inside getStats. Refactor the code by moving this helper to module-level scope so it can be reused within the controller. Keep the existing API behaviour and response structure unchanged. Do not modify unrelated functions."
 
-## Activity 5 – Testing
+- **How Code0 helped:**
+  Code0 analyzed the task controller and moved the `toMap` helper function from inside `getStats` to module-level scope. This improved code organization and made the helper reusable. During the first edit, the `total` variable declaration was accidentally removed. After reviewing the code, I identified the issue and asked Code0 to restore the declaration.
 
-- **Prompt to give Code0:**
-  > "Read server/tests/api.test.js. Explain what is covered, then suggest and add tests for gaps: pagination (`page`, `limit`), invalid `order` value, creating a task with a 101-character title, and that `PUT` cannot change `_id` or `createdAt`. Use the same node:test style and clean up created data."
-- **How Code0 helped:** PENDING
-- **What I independently verified:** PENDING – suggested checks: run `npm test` yourself and record the real pass/fail counts; deliberately break one behaviour to confirm a new test fails; confirm test data is removed from MongoDB afterwards.
-- **Final outcome:** PENDING
+- **What I independently verified:**
+  - Inspected the modified `taskController.js` file.
+  - Checked the Git diff and confirmed that the helper was moved outside `getStats`.
+  - Verified that the `total` variable declaration was present.
+  - Ran `npm test` independently: all 9 tests passed.
+  - Tested `http://localhost:5000/api/tasks/stats` and confirmed that it returned a successful JSON response.
+
+- **Final outcome:**
+  The refactoring was completed successfully. The `toMap` helper is now at module-level scope, the original statistics calculation is preserved, and all 9 backend tests pass. The Stats API was also verified successfully.
